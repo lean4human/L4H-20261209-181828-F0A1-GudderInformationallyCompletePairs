@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181828-F0A1-GudderInformationallyCompletePairs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X=\\{1,\\ldots,n\\}$ with $n\\ge 2$ and let $f,g:X\\to\\mathbb R$. For a probability weight $\\mu$ on $X$, define the distribution of $h\\in\\{f,g\\}$ by\n$$\n\\Phi_{h,\\mu}(\\Delta)=\\sum_{\\substack{x\\in X\\\\h(x)\\in\\Delta}}\\mu(x)\n\\qquad(\\Delta\\subseteq\\mathbb R).\n$$\nCall the pair informationally complete if, for all probability weights $\\mu,\\nu$ on $X$, the two equalities $\\Phi_{f,\\mu}=\\Phi_{f,\\nu}$ and $\\Phi_{g,\\mu}=\\Phi_{g,\\nu}$ imply $\\mu=\\nu$.\n\nForm the simple bipartite graph $\\Gamma(f,g)$ on two tagged copies of $\\mathbb R$. A left vertex $a$ and a right vertex $b$ are adjacent exactly when some $x\\in X$ has $f(x)=a$ and $g(x)=b$.\n\nProve the following characterization for the pairs in Gudder’s question. The pair $\\{f,g\\}$ is informationally complete if and only if the map $x\\mapsto(f(x),g(x))$ is injective and $\\Gamma(f,g)$ is acyclic. Joint injectivity is Gudder’s complementarity condition, equivalently every nonempty intersection of an $f$-fiber with a $g$-fiber is a singleton.",
+          "title": "Gudder’s characterization problem for informationally complete pairs of random variables",
+          "value": "The criterion determines from the two level-set partitions alone whether the two separate marginals uniquely recover every probability on the sample space."
+        },
+        "zh": {
+          "statement": "设 $X=\\{1,\\ldots,n\\}$，其中 $n\\ge 2$，并设 $f,g:X\\to\\mathbb R$。对 $X$ 上的概率权重 $\\mu$，定义 $h\\in\\{f,g\\}$ 的分布为\n$$\n\\Phi_{h,\\mu}(\\Delta)=\\sum_{\\substack{x\\in X\\\\h(x)\\in\\Delta}}\\mu(x)\n\\qquad(\\Delta\\subseteq\\mathbb R).\n$$\n若对 $X$ 上任意两个概率权重 $\\mu,\\nu$，当 $\\Phi_{f,\\mu}=\\Phi_{f,\\nu}$ 且 $\\Phi_{g,\\mu}=\\Phi_{g,\\nu}$ 时总有 $\\mu=\\nu$，则称该随机变量对是信息完备的。\n\n取 $\\mathbb R$ 的两个带标签副本作为两侧顶点，构造简单二分图 $\\Gamma(f,g)$。左侧顶点 $a$ 与右侧顶点 $b$ 相邻，当且仅当存在 $x\\in X$ 使得 $f(x)=a$ 且 $g(x)=b$。\n\n证明如下刻画。随机变量对 $\\{f,g\\}$ 是信息完备的，当且仅当映射 $x\\mapsto(f(x),g(x))$ 是单射且 $\\Gamma(f,g)$ 无环。该联合映射的单射性就是 Gudder 的互补性条件，等价于任意一个 $f$ 的纤维和任意一个 $g$ 的纤维只要相交，交集就恰有一个元素。",
+          "title": "Gudder 的有限样本空间随机变量对的信息完备性刻画问题",
+          "value": "只需知道两个随机变量各自的等值集划分，就能判定两份边缘分布是否唯一确定样本空间上的每一个概率分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stan Gudder"
+        ],
+        "locator": "§5, printed and PDF p. 16, final paragraph immediately after Example 5. Distributions and the size assumption are on p. 12, the pair definition on p. 13, and complementarity on p. 14.",
+        "path": "README.md",
+        "prior_credit": "Gudder’s Theorem 5.2 proves sufficiency of strong complementarity and necessity of complementarity. Examples 3 and 5 rule out the respective converses. The TrureTuring project supplies the full forest characterization at the cited fixed revision.",
+        "revision": "323b4ef23f5177cc1ce9394d981d49ae82749541",
+        "sha256": "163a68057dc719b09187775cbb04b2d4f11e3244106eb395934ac80ea9a9db5e"
+      },
+      "state": "preparing",
+      "target_digest": "26721ab0c528ad3576ec688792deaf170c45da25b22dcfe78563fc62ef84c63d"
+    }
+  }
 }
