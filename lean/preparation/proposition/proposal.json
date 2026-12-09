@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X=\\{1,\\ldots,n\\}$ with $n\\ge 2$ and let $f,g:X\\to\\mathbb R$.",
+      "id": "finite-domain",
+      "lean_fragment": "∀ (n : ℕ), 2 ≤ n → ∀ (f g : Fin n → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mu:X\\to\\mathbb R$ satisfies $\\mu(x)\\ge 0$ for every $x\\in X$ and $\\sum_{x\\in X}\\mu(x)=1$.",
+      "id": "probability-weights",
+      "lean_fragment": "def GudderICPair.Probability {X : Type*} [Fintype X] (μ : X → ℝ) : Prop :=\n  (∀ x, 0 ≤ μ x) ∧ ∑ x, μ x = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X=\\{1,\\ldots,n\\}$ with $n\\ge 2$ and let $f,g:X\\to\\mathbb R$. For a probability weight $\\mu$ on $X$, define the distribution of $h\\in\\{f,g\\}$ by\n$$\n\\Phi_{h,\\mu}(\\Delta)=\\sum_{\\substack{x\\in X\\\\h(x)\\in\\Delta}}\\mu(x)\n\\qquad(\\Delta\\subseteq\\mathbb R).\n$$",
+      "id": "pushforward-distributions",
+      "lean_fragment": "noncomputable def GudderICPair.distribution {X : Type*} [Fintype X] [DecidableEq X]\n    (f : X → ℝ) (μ : X → ℝ) (Δ : Set ℝ) : ℝ :=\n  ∑ x ∈ Finset.univ.filter (fun x => f x ∈ Δ), μ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call the pair informationally complete if, for all probability weights $\\mu,\\nu$ on $X$, the two equalities $\\Phi_{f,\\mu}=\\Phi_{f,\\nu}$ and $\\Phi_{g,\\mu}=\\Phi_{g,\\nu}$ imply $\\mu=\\nu$.",
+      "id": "pair-information-completeness",
+      "lean_fragment": "def GudderICPair.IsICPair {X : Type*} [Fintype X] [DecidableEq X] (f g : X → ℝ) : Prop :=\n  ∀ μ ν, GudderICPair.Probability μ → GudderICPair.Probability ν →\n    GudderICPair.distribution f μ = GudderICPair.distribution f ν →\n    GudderICPair.distribution g μ = GudderICPair.distribution g ν → μ = ν",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the simple bipartite graph $\\Gamma(f,g)$ on two tagged copies of $\\mathbb R$. A left vertex $a$ and a right vertex $b$ are adjacent exactly when some $x\\in X$ has $f(x)=a$ and $g(x)=b$.",
+      "id": "tagged-fiber-graph",
+      "lean_fragment": "def GudderICPair.fiberGraph {X : Type*} (f g : X → ℝ) : SimpleGraph (ℝ ⊕ ℝ) :=\n  SimpleGraph.fromRel (fun v w =>\n    Sum.elim (fun a => Sum.elim (fun _ => False)\n      (fun b => ∃ x, f x = a ∧ g x = b) w) (fun _ => False) v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following characterization for the pairs in Gudder’s question. The pair $\\{f,g\\}$ is informationally complete if and only if the map $x\\mapsto(f(x),g(x))$ is injective and $\\Gamma(f,g)$ is acyclic. Joint injectivity is Gudder’s complementarity condition, equivalently every nonempty intersection of an $f$-fiber with a $g$-fiber is a singleton.",
+      "id": "forest-characterization",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ (f g : Fin n → ℝ),\n    GudderICPair.IsICPair f g ↔\n      Function.Injective (fun x => (f x, g x)) ∧ (GudderICPair.fiberGraph f g).IsAcyclic",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-323b4ef23f5177cc1ce9394d981d49ae82749541",
+  "reading": {
+    "en": {
+      "contribution": "The registered forest criterion characterizes information completeness by joint injectivity and acyclicity of the simple tagged bipartite fiber graph.",
+      "credit": "Stan Gudder posed the question in §5 p. 16 of arXiv:1912.05110v1 (11 December 2019). Theorem 5.2 gives strong complementarity as sufficient and complementarity as necessary, with reversals refuted by Examples 3 and 5. TrureTuring supplies the complete forest equivalence at the fixed cited revision.",
+      "motivation": "Gudder asks when the separate distributions of two real random variables on a finite classical space uniquely recover every underlying probability measure.",
+      "statement": "Let $X=\\{1,\\ldots,n\\}$ with $n\\ge 2$ and let $f,g:X\\to\\mathbb R$. For a probability weight $\\mu$ on $X$, define the distribution of $h\\in\\{f,g\\}$ by\n$$\n\\Phi_{h,\\mu}(\\Delta)=\\sum_{\\substack{x\\in X\\\\h(x)\\in\\Delta}}\\mu(x)\n\\qquad(\\Delta\\subseteq\\mathbb R).\n$$\nCall the pair informationally complete if, for all probability weights $\\mu,\\nu$ on $X$, the two equalities $\\Phi_{f,\\mu}=\\Phi_{f,\\nu}$ and $\\Phi_{g,\\mu}=\\Phi_{g,\\nu}$ imply $\\mu=\\nu$.\n\nForm the simple bipartite graph $\\Gamma(f,g)$ on two tagged copies of $\\mathbb R$. A left vertex $a$ and a right vertex $b$ are adjacent exactly when some $x\\in X$ has $f(x)=a$ and $g(x)=b$.\n\nProve the following characterization for the pairs in Gudder’s question. The pair $\\{f,g\\}$ is informationally complete if and only if the map $x\\mapsto(f(x),g(x))$ is injective and $\\Gamma(f,g)$ is acyclic. Joint injectivity is Gudder’s complementarity condition, equivalently every nonempty intersection of an $f$-fiber with a $g$-fiber is a singleton.",
+      "title": "Gudder’s characterization problem for informationally complete pairs of random variables"
+    },
+    "zh": {
+      "contribution": "登记命题以联合取值映射的单射性与带标签简单二分纤维图的无环性给出信息完备性的充要刻画。",
+      "credit": "Stan Gudder 在 2019 年 12 月 11 日的 arXiv:1912.05110v1 第 5 节第 16 页提出此题。定理 5.2 给出强互补性的充分性和互补性的必要性，例 3 和例 5 分别否定逆命题。TrureTuring 的固定版本声明给出完整森林刻画。",
+      "motivation": "Gudder 询问有限经典样本空间上两个实值随机变量各自的分布何时能够唯一确定每一个底层概率分布。",
+      "statement": "设 $X=\\{1,\\ldots,n\\}$，其中 $n\\ge 2$，并设 $f,g:X\\to\\mathbb R$。对 $X$ 上的概率权重 $\\mu$，定义 $h\\in\\{f,g\\}$ 的分布为\n$$\n\\Phi_{h,\\mu}(\\Delta)=\\sum_{\\substack{x\\in X\\\\h(x)\\in\\Delta}}\\mu(x)\n\\qquad(\\Delta\\subseteq\\mathbb R).\n$$\n若对 $X$ 上任意两个概率权重 $\\mu,\\nu$，当 $\\Phi_{f,\\mu}=\\Phi_{f,\\nu}$ 且 $\\Phi_{g,\\mu}=\\Phi_{g,\\nu}$ 时总有 $\\mu=\\nu$，则称该随机变量对是信息完备的。\n\n取 $\\mathbb R$ 的两个带标签副本作为两侧顶点，构造简单二分图 $\\Gamma(f,g)$。左侧顶点 $a$ 与右侧顶点 $b$ 相邻，当且仅当存在 $x\\in X$ 使得 $f(x)=a$ 且 $g(x)=b$。\n\n证明如下刻画。随机变量对 $\\{f,g\\}$ 是信息完备的，当且仅当映射 $x\\mapsto(f(x),g(x))$ 是单射且 $\\Gamma(f,g)$ 无环。该联合映射的单射性就是 Gudder 的互补性条件，等价于任意一个 $f$ 的纤维和任意一个 $g$ 的纤维只要相交，交集就恰有一个元素。",
+      "title": "Gudder 的有限样本空间随机变量对的信息完备性刻画问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181828-F0A1-GudderInformationallyCompletePairs",
+  "review_scope": {
+    "boundary_cases": "The n=2 case, repeated joint values, constant maps, zero weights, disconnected forests and isolated vertices are included. The paper restricts the sample-space size to at least two.",
+    "correspondence": {
+      "conclusion": "Pair information completeness holds if and only if the joint map is injective and the tagged simple bipartite fiber graph is acyclic.",
+      "correspondence": "Each clause anchors an exact frozen README excerpt and a corresponding exact Target.lean fragment. The two accepted language versions express the same conditions, and the fixed upstream declaration gives both directions.",
+      "definitions": "Probability models normalized nonnegative weights, distribution sums the masses of the inverse image of every real subset, IsICPair compares both whole pushforward functions, and the tagged graph records the two partitions' incidences.",
+      "hypotheses": "The target preserves n≥2, arbitrary real-valued maps of Fin n, and two arbitrary probability weights. No individual completeness condition is added.",
+      "reviewer": "site-review-LMaH76Cr5jKzOSk0nrX8U4zyTATvU6UQhYMwtzMU6ow",
+      "scope": "The classical finite-domain pair question is fully represented. The independent earlier request for individually incomplete general observables on p. 12 has a broader scope.",
+      "source_statement": "Gudder, Finite-Dimensional Convex Effect Algebras, arXiv:1912.05110v1, §5 p.16 after Example 5: “It is an open problem to find a simple characterization of IC for a pair {f, g} ⊆ R(X).” The definitions are on pp. 12–14."
+    },
+    "dependencies": "The target uses Mathlib and its own definitions. The cited upstream result has the same predicate and graph construction on finite types, specialized to Fin n. Server admission and CI verify the proof.",
+    "domains": "Finite sample spaces of cardinality n≥2, arbitrary real-valued maps, probability weights, all real subsets, and simple graphs on two tagged copies of the real line.",
+    "nonvacuity": "Point masses and uniform probabilities exist on each allowed domain. Gudder's Examples 2, 3 and 5 exhibit genuine IC and non-IC pairs.",
+    "preparer": "site-publication-323b4ef23f5177cc1ce9394d981d49ae82749541",
+    "reviewer": "site-review-LMaH76Cr5jKzOSk0nrX8U4zyTATvU6UQhYMwtzMU6ow",
+    "source_sha256": "163a68057dc719b09187775cbb04b2d4f11e3244106eb395934ac80ea9a9db5e",
+    "target_digest": "26721ab0c528ad3576ec688792deaf170c45da25b22dcfe78563fc62ef84c63d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stan Gudder"
+    ],
+    "locator": "§5, printed and PDF p. 16, final paragraph immediately after Example 5. Distributions and the size assumption are on p. 12, the pair definition on p. 13, and complementarity on p. 14.",
+    "path": "README.md",
+    "prior_credit": "Gudder’s Theorem 5.2 proves sufficiency of strong complementarity and necessity of complementarity. Examples 3 and 5 rule out the respective converses. The TrureTuring project supplies the full forest characterization at the cited fixed revision.",
+    "revision": "323b4ef23f5177cc1ce9394d981d49ae82749541",
+    "sha256": "163a68057dc719b09187775cbb04b2d4f11e3244106eb395934ac80ea9a9db5e"
+  },
+  "source_digest": "163a68057dc719b09187775cbb04b2d4f11e3244106eb395934ac80ea9a9db5e",
+  "sources": {
+    "README.md": {
+      "sha256": "163a68057dc719b09187775cbb04b2d4f11e3244106eb395934ac80ea9a9db5e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Nonnegative masses of total mass one on a finite sample space. -/\ndef GudderICPair.Probability {X : Type*} [Fintype X] (μ : X → ℝ) : Prop :=\n  (∀ x, 0 ≤ μ x) ∧ ∑ x, μ x = 1\n\nopen Classical in\n/-- The pushforward mass of an arbitrary subset of the real line. -/\nnoncomputable def GudderICPair.distribution {X : Type*} [Fintype X] [DecidableEq X]\n    (f : X → ℝ) (μ : X → ℝ) (Δ : Set ℝ) : ℝ :=\n  ∑ x ∈ Finset.univ.filter (fun x => f x ∈ Δ), μ x\n\n/-- Equality of both separate pushforward distributions determines the probability. -/\ndef GudderICPair.IsICPair {X : Type*} [Fintype X] [DecidableEq X] (f g : X → ℝ) : Prop :=\n  ∀ μ ν, GudderICPair.Probability μ → GudderICPair.Probability ν →\n    GudderICPair.distribution f μ = GudderICPair.distribution f ν →\n    GudderICPair.distribution g μ = GudderICPair.distribution g ν → μ = ν\n\n/-- A simple bipartite graph on two tagged copies of the real line. -/\ndef GudderICPair.fiberGraph {X : Type*} (f g : X → ℝ) : SimpleGraph (ℝ ⊕ ℝ) :=\n  SimpleGraph.fromRel (fun v w =>\n    Sum.elim (fun a => Sum.elim (fun _ => False)\n      (fun b => ∃ x, f x = a ∧ g x = b) w) (fun _ => False) v)\n\n/-- Gudder's §5 question, stated as the complementary-pair forest criterion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ (f g : Fin n → ℝ),\n    GudderICPair.IsICPair f g ↔\n      Function.Injective (fun x => (f x, g x)) ∧ (GudderICPair.fiberGraph f g).IsAcyclic\n",
+    "state": "preparing",
+    "target_digest": "26721ab0c528ad3576ec688792deaf170c45da25b22dcfe78563fc62ef84c63d"
+  },
+  "target_id": "proposition"
+}
