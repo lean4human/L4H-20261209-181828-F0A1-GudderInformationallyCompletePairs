@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The explicit lower bound excludes n=0 and n=1 and retains the smallest allowed case n=2.",
+      "clause": "finite-domain",
+      "conclusion": "The following equivalence is asserted for every admissible domain and pair of variables.",
+      "definitions": "Fin n is the finite labelled domain of n points, equivalent by relabelling to the paper's {1,…,n}.",
+      "dependencies": "Mathlib provides Fin, its finite enumeration and decidable equality, and the real numbers.",
+      "hypotheses": "The size condition n≥2 is exactly the assumption on p. 12. Constant and repeated values are allowed.",
+      "nonvacuity": "Each allowed Fin n exists and admits both constant and injective functions into the real numbers.",
+      "quantifiers": "For every natural n with 2 ≤ n the target binds arbitrary real-valued functions f and g on Fin n.",
+      "scope_and_credit": "Gudder §5 p. 12 defines this finite classical domain. The fixed later theorem covers a general finite type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero masses, point masses and uniform probabilities are all included in the permitted class.",
+      "clause": "probability-weights",
+      "conclusion": "These hypotheses make equality of the weights equivalent to equality of their finite probability measures.",
+      "definitions": "A function X → ℝ represents the point masses of a finite probability measure. Nonnegativity and unit sum imply each lies in [0,1].",
+      "dependencies": "The finite sum uses BigOperators over the finite domain. The dossier records the identical upstream probability predicate.",
+      "hypotheses": "Both measures used in IsICPair must satisfy these two conjuncts, exactly the probability class on p. 12.",
+      "nonvacuity": "For any n≥2 a point mass at a point of Fin n supplies an admissible probability measure.",
+      "quantifiers": "The predicate requires nonnegativity at every point and total sum one for each probability weight.",
+      "scope_and_credit": "The source is Gudder §5 p. 12. The fixed upstream module uses CycleSingleCutMinimax.Probability for the same normalized nonnegative masses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset gives zero and the full image gives total mass. Equal h-values contribute every corresponding point weight.",
+      "clause": "pushforward-distributions",
+      "conclusion": "The output function on Set ℝ gives the paper's probability distribution Φ for the chosen variable.",
+      "definitions": "Finset.univ.filter selects exactly the inverse image of Δ in the finite domain and the sum is its total point mass.",
+      "dependencies": "The construction uses Mathlib finite sums and the local Classical instance. The fixed upstream lines 34–38 use an identical filter.",
+      "hypotheses": "The domain is finite and classical membership permits arbitrary real subsets, including non-finite subsets.",
+      "nonvacuity": "Every real subset has a finite inverse image in X, so its total is defined for every finite probability weight.",
+      "quantifiers": "For each variable h, real weight μ and arbitrary real subset Δ, the definition sums over all x whose value h x belongs to Δ.",
+      "scope_and_credit": "Gudder §5 p. 12 defines this arbitrary-subset distribution, paper text lines 478–484.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When one variable is already IC, the paper expressly includes the resulting IC pair. Equal and constant maps are also in scope.",
+      "clause": "pair-information-completeness",
+      "conclusion": "The consequent is pointwise equality of the two weights, as in the definition immediately before Example 2.",
+      "definitions": "Equality of functions on all subsets of ℝ implements equality of each whole marginal distribution.",
+      "dependencies": "The predicate uses Probability and distribution, and has the same quantifiers and implications as the fixed upstream lines 40–43.",
+      "hypotheses": "The two hypotheses Probability μ and Probability ν match the paper. There is no restriction to individually incomplete random variables.",
+      "nonvacuity": "The probability class contains distinct point masses at n≥2, and the paper demonstrates both IC and non-IC pairs.",
+      "quantifiers": "For every μ and ν, the definition universally requires both probability hypotheses and both separate distribution equalities to imply μ=ν.",
+      "scope_and_credit": "Gudder §5 p. 13 (paper.txt lines 515–517) defines the pair predicate. The interesting individually incomplete case lies within its full scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused labels are isolated. Repeated joint values produce just one simple edge, and the separate injectivity condition detects multiplicity.",
+      "clause": "tagged-fiber-graph",
+      "conclusion": "The graph records pairwise incidences of the two fiber partitions, and its acyclicity is tested in the characterization.",
+      "definitions": "The vertex type ℝ ⊕ ℝ distinguishes tags. The nested Sum.elim supplies only cross-partition pairs, and SimpleGraph.fromRel makes the undirected simple graph.",
+      "dependencies": "SimpleGraph.fromRel and IsAcyclic are Mathlib graph notions. The fixed upstream lines 45–49 give the identical relation.",
+      "hypotheses": "The two real ranges may overlap, because the tags distinguish equal real values appearing on different sides.",
+      "nonvacuity": "Each allowed domain has at least one point and hence at least one edge, with finitely many active edges and potentially multiple components.",
+      "quantifiers": "For each left real label a and right real label b, adjacency is defined by existence of x with f x=a and g x=b.",
+      "scope_and_credit": "This graph is the later characterization device credited to TrureTuring. The underlying partitions are Gudder's p. 14 definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 5.2 and Examples 3 and 5 give the prior partial criteria and failed converses. Its boundary cases remain within the full equivalence.",
+      "clause": "forest-characterization",
+      "conclusion": "Information completeness implies joint injectivity and acyclicity, and those two conditions together imply information completeness.",
+      "definitions": "Complementarity is joint injectivity since two points with the same joint values belong to the same nonempty intersection of both fibers.",
+      "dependencies": "The target imports Mathlib. The fixed result at lines 515–523 establishes both directions on every finite type with decidable equality, including Fin n.",
+      "hypotheses": "The goal retains the paper's domain and probability definitions, with no extra individual injectivity or strong-complementarity hypotheses.",
+      "nonvacuity": "Example 3 contains an IC pair outside strong complementarity, while Example 5 is complementary but fails IC. This is a substantive characterization.",
+      "quantifiers": "For every n≥2 and every pair of real-valued maps, the goal is a biconditional, asserting both directions of the conjunctive criterion.",
+      "scope_and_credit": "Gudder §5 p. 16 after Example 5 requests a simple characterization. TrureTuring's fixed result supplies the forest criterion. The broader observable question on p. 12 is independent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21413571ddc4f907917635241b0ca282e3c864a1821081f55b01410b25c2c380",
+  "repository": "lean4human/L4H-20261209-181828-F0A1-GudderInformationallyCompletePairs",
+  "reviewer_operation": "site-review-LMaH76Cr5jKzOSk0nrX8U4zyTATvU6UQhYMwtzMU6ow",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of §5 p. 16 (paper text lines 651–653) poses the unrestricted characterization of two real random variables. The six exact frozen clauses cover the finite domain, probabilities, arbitrary-set pushforwards, the information-completeness implication, the tagged simple graph and both directions of the criterion. Definitions on pp. 12–14 and Theorem 5.2's partial conditions are preserved. The fixed TrureTuring result is credited for the full equivalence. The independent general-observable question on p. 12 is separately recorded.",
+  "source_digest": "163a68057dc719b09187775cbb04b2d4f11e3244106eb395934ac80ea9a9db5e",
+  "target_id": "proposition"
+}

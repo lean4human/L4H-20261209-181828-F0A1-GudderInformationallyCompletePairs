@@ -24,6 +24,30 @@
           "value": "只需知道两个随机变量各自的等值集划分，就能判定两份边缘分布是否唯一确定样本空间上的每一个概率分布。"
         }
       },
+      "review": {
+        "boundary_cases": "The n=2 case, repeated joint values, constant maps, zero weights, disconnected forests and isolated vertices are included. The paper restricts the sample-space size to at least two.",
+        "correspondence": {
+          "conclusion": "Pair information completeness holds if and only if the joint map is injective and the tagged simple bipartite fiber graph is acyclic.",
+          "correspondence": "Each clause anchors an exact frozen README excerpt and a corresponding exact Target.lean fragment. The two accepted language versions express the same conditions, and the fixed upstream declaration gives both directions.",
+          "definitions": "Probability models normalized nonnegative weights, distribution sums the masses of the inverse image of every real subset, IsICPair compares both whole pushforward functions, and the tagged graph records the two partitions' incidences.",
+          "hypotheses": "The target preserves n≥2, arbitrary real-valued maps of Fin n, and two arbitrary probability weights. No individual completeness condition is added.",
+          "reviewer": "site-review-LMaH76Cr5jKzOSk0nrX8U4zyTATvU6UQhYMwtzMU6ow",
+          "scope": "The classical finite-domain pair question is fully represented. The independent earlier request for individually incomplete general observables on p. 12 has a broader scope.",
+          "source_statement": "Gudder, Finite-Dimensional Convex Effect Algebras, arXiv:1912.05110v1, §5 p.16 after Example 5: “It is an open problem to find a simple characterization of IC for a pair {f, g} ⊆ R(X).” The definitions are on pp. 12–14."
+        },
+        "dependencies": "The target uses Mathlib and its own definitions. The cited upstream result has the same predicate and graph construction on finite types, specialized to Fin n. Server admission and CI verify the proof.",
+        "domains": "Finite sample spaces of cardinality n≥2, arbitrary real-valued maps, probability weights, all real subsets, and simple graphs on two tagged copies of the real line.",
+        "evidence": {
+          "audit_sha256": "ff4d163f170d0b90852bf5d7604ab98e5977002ee0e93bb54a4cbc92ffcc42af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21413571ddc4f907917635241b0ca282e3c864a1821081f55b01410b25c2c380"
+        },
+        "nonvacuity": "Point masses and uniform probabilities exist on each allowed domain. Gudder's Examples 2, 3 and 5 exhibit genuine IC and non-IC pairs.",
+        "preparer": "site-publication-323b4ef23f5177cc1ce9394d981d49ae82749541",
+        "reviewer": "site-review-LMaH76Cr5jKzOSk0nrX8U4zyTATvU6UQhYMwtzMU6ow",
+        "source_sha256": "163a68057dc719b09187775cbb04b2d4f11e3244106eb395934ac80ea9a9db5e",
+        "target_digest": "26721ab0c528ad3576ec688792deaf170c45da25b22dcfe78563fc62ef84c63d"
+      },
       "source": {
         "authors": [
           "Stan Gudder"
@@ -34,7 +58,7 @@
         "revision": "323b4ef23f5177cc1ce9394d981d49ae82749541",
         "sha256": "163a68057dc719b09187775cbb04b2d4f11e3244106eb395934ac80ea9a9db5e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "26721ab0c528ad3576ec688792deaf170c45da25b22dcfe78563fc62ef84c63d"
     }
   }
